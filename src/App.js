@@ -26,6 +26,10 @@ export default function App() {
   );
 }
 
+console.log(<DifferentContent />); //this returns the component's instance
+// console.log(DifferentContent()); //Here, you are directly calling the component function yourself (bypassing React).
+// Since DifferentContent is a normal function that returns JSX, calling it returns the raw JSX result:
+
 function Tabbed({ content }) {
   const [activeTab, setActiveTab] = useState(0);
 
@@ -39,7 +43,10 @@ function Tabbed({ content }) {
       </div>
 
       {activeTab <= 2 ? (
-        <TabContent item={content.at(activeTab)} />
+        <TabContent
+          item={content.at(activeTab)}
+          key={content.at(activeTab).summary}
+        />
       ) : (
         <DifferentContent />
       )}
